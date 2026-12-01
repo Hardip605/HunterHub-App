@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moderation Rewards &amp; Platforms — HunterHub</title>
+  <link rel="canonical" href="https://hunterhubapp.web.app/bounties.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+
+  <meta name="description" content="Explore supported platforms and typical moderation rewards across WePlay, Instagram, and Telegram on HunterHub.">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- Clean Website Header -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-3 sm:gap-6">
+      <a href="/index.html" class="flex items-center gap-3 group shrink-0 whitespace-nowrap">
+        <img src="/assets/hunterhub_app_squircle.png" alt="HunterHub Logo" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-slate-200 shadow-sm group-hover:scale-105 transition-transform">
+        <span class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Hunter<span class="text-blue-600">Hub</span></span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-medium text-slate-600 whitespace-nowrap shrink-0">
+        <a href="/index.html" class="hover:text-slate-900 transition-colors">Home</a>
+        <a href="/dashboard.html" class="hover:text-slate-900 transition-colors">Impact &amp; Stats</a>
+        <a href="/bounties.html" class="text-slate-900 font-semibold">Rewards</a>
+        <a href="/leaderboard.html" class="hover:text-slate-900 transition-colors">Top Hunters</a>
+        <a href="/rules.html" class="hover:text-slate-900 transition-colors">Guidelines</a>
+        <a href="/support.html" class="hover:text-slate-900 transition-colors">Help</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="https://files.catbox.moe/8p42bk.apk" download="hunterhub-v1.0.apk" class="inline-flex items-center gap-1.5 sm:gap-2 bg-slate-900 hover:bg-blue-600 text-white font-semibold text-xs sm:text-sm py-2 px-3 sm:py-2.5 sm:px-5 rounded-full transition-colors whitespace-nowrap shrink-0">
+          <i class="fa-brands fa-android text-sm"></i>
+          <span class="hidden sm:inline">Download App</span>
+          <span class="sm:hidden">Get APK</span>
+        </a>
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobileNavDrawer" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 shrink-0">
+          <i class="fa-solid fa-bars text-lg" id="mobileMenuIcon"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNavDrawer" class="hidden lg:hidden bg-white border-b border-slate-100 px-5 py-4 space-y-1 text-sm font-medium">
+      <a href="/index.html" class="block py-2.5 px-3 rounded-xl text-slate-600 hover:bg-slate-50">Home</a>
+      <a href="/dashboard.html" class="block py-2.5 px-3 rounded-xl text-slate-600 hover:bg-slate-50">Impact &amp; Stats</a>
+      <a href="/bounties.html" class="block py-2.5 px-3 rounded-xl bg-slate-100 text-slate-900 font-semibold">Rewards</a>
+      <a href="/leaderboard.html" class="block py-2.5 px-3 rounded-xl text-slate-600 hover:bg-slate-50">Top Hunters</a>
+      <a href="/rules.html" class="block py-2.5 px-3 rounded-xl text-slate-600 hover:bg-slate-50">Guidelines</a>
+      <a href="/support.html" class="block py-2.5 px-3 rounded-xl text-slate-600 hover:bg-slate-50">Help</a>
+    </div>
+  </header>
+
+  <!-- Editorial Header -->
+  <section class="pt-16 pb-14 bg-white border-b border-slate-100">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 space-y-4">
+      <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Rewards &amp; Coverage</span>
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+        What reports pay rewards?
+      </h1>
+      <p class="text-slate-600 text-base sm:text-lg max-w-2xl leading-relaxed">
+        Hunters earn 10 to 100 coins (₹1.00 to ₹10.00) per verified moderation report. Below are the platforms covered and examples of active bounties available in the Android app.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3 Supported Platform Tiers -->
+  <section class="py-14 bg-slate-50/70 border-b border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white border border-slate-200/80 p-7 rounded-3xl space-y-3">
+          <div class="flex items-center justify-between">
+            <img src="/assets/weplay_logo.png" alt="WePlay" class="w-8 h-8 rounded-xl">
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">₹3.00 – ₹10.00</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">WePlay Rooms &amp; Games</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Report toxic mic harassment, fake coin sellers, party room scams, and intentional Werewolf lobby griefing.</p>
+        </div>
+
+        <div class="bg-white border border-slate-200/80 p-7 rounded-3xl space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-8 h-8 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center text-base"><i class="fa-brands fa-instagram"></i></div>
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">₹5.00 – ₹6.00</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Instagram Scam Accounts</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Report impersonation stores, fake follower phishing bots, and fraudulent payment link profiles.</p>
+        </div>
+
+        <div class="bg-white border border-slate-200/80 p-7 rounded-3xl space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-8 h-8 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center text-base"><i class="fa-brands fa-telegram"></i></div>
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">₹2.50 – ₹4.50</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Telegram Fraud Channels</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Report deceptive crypto airdrop bots, mass spam broadcasts, and fake investment doubling channels.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean Sample Bounty Directory Table -->
+  <section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8">
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Sample Active Targets</h2>
+          <p class="text-xs text-slate-500 mt-1">Open these in the HunterHub Android APK to claim a 2-minute slot and upload proof.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+          <button onclick="filterDirectory('all')" id="dir-all" class="dir-btn px-4 py-2 rounded-full bg-slate-900 text-white transition-colors">All</button>
+          <button onclick="filterDirectory('weplay')" id="dir-weplay" class="dir-btn px-4 py-2 rounded-full bg-slate-100 text-slate-600 hover:text-slate-900 transition-colors">WePlay</button>
+          <button onclick="filterDirectory('instagram')" id="dir-instagram" class="dir-btn px-4 py-2 rounded-full bg-slate-100 text-slate-600 hover:text-slate-900 transition-colors">Instagram</button>
+          <button onclick="filterDirectory('telegram')" id="dir-telegram" class="dir-btn px-4 py-2 rounded-full bg-slate-100 text-slate-600 hover:text-slate-900 transition-colors">Telegram</button>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-200">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="text-xs text-slate-500 uppercase tracking-wider border-b border-slate-200">
+              <tr>
+                <th class="py-4 pr-4 font-bold">Platform</th>
+                <th class="py-4 px-4 font-bold">Target ID</th>
+                <th class="py-4 px-4 font-bold">Violation Type</th>
+                <th class="py-4 px-4 font-bold">Open Slots</th>
+                <th class="py-4 pl-4 font-bold text-right">Reward</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700 text-xs sm:text-sm" id="bountyTableBody">
+              <tr class="bounty-row" data-cat="weplay">
+                <td class="py-4 pr-4 font-semibold text-slate-900">WePlay Room</td>
+                <td class="py-4 px-4 text-slate-500 tabular-nums">#8920141</td>
+                <td class="py-4 px-4">Verbal harassment &amp; mic abuse</td>
+                <td class="py-4 px-4 text-blue-600 font-semibold tabular-nums">22 of 50 open</td>
+                <td class="py-4 pl-4 text-right font-bold text-emerald-600 tabular-nums">35 Coins (₹3.50)</td>
+              </tr>
+              <tr class="bounty-row" data-cat="instagram">
+                <td class="py-4 pr-4 font-semibold text-slate-900">Instagram</td>
+                <td class="py-4 px-4 text-slate-500">@scam_seller_hub</td>
+                <td class="py-4 px-4">Fake follower network &amp; DM phishing</td>
+                <td class="py-4 px-4 text-blue-600 font-semibold tabular-nums">12 of 30 open</td>
+                <td class="py-4 pl-4 text-right font-bold text-emerald-600 tabular-nums">50 Coins (₹5.00)</td>
+              </tr>
+              <tr class="bounty-row" data-cat="telegram">
+                <td class="py-4 pr-4 font-semibold text-slate-900">Telegram</td>
+                <td class="py-4 px-4 text-slate-500">@crypto_loot_bot</td>
+                <td class="py-4 px-4">Unauthorized automated spam broadcasts</td>
+                <td class="py-4 px-4 text-blue-600 font-semibold tabular-nums">25 of 100 open</td>
+                <td class="py-4 pl-4 text-right font-bold text-emerald-600 tabular-nums">25 Coins (₹2.50)</td>
+              </tr>
+              <tr class="bounty-row" data-cat="weplay">
+                <td class="py-4 pr-4 font-semibold text-slate-900">WePlay Party</td>
+                <td class="py-4 px-4 text-slate-500 tabular-nums">#9102441</td>
+                <td class="py-4 px-4">Scam coin trade &amp; host fraud</td>
+                <td class="py-4 px-4 text-blue-600 font-semibold tabular-nums">28 of 40 open</td>
+                <td class="py-4 pl-4 text-right font-bold text-emerald-600 tabular-nums">40 Coins (₹4.00)</td>
+              </tr>
+              <tr class="bounty-row" data-cat="instagram">
+                <td class="py-4 pr-4 font-semibold text-slate-900">Instagram</td>
+                <td class="py-4 px-4 text-slate-500">@insta_fake_shop_in</td>
+                <td class="py-4 px-4">Fraudulent shopping link scam</td>
+                <td class="py-4 px-4 text-blue-600 font-semibold tabular-nums">17 of 25 open</td>
+                <td class="py-4 pl-4 text-right font-bold text-emerald-600 tabular-nums">60 Coins (₹6.00)</td>
+              </tr>
+              <tr class="bounty-row bg-amber-50/30" data-cat="weplay">
+                <td class="py-4 pr-4 font-bold text-amber-800">WePlay VIP</td>
+                <td class="py-4 px-4 text-slate-500 tabular-nums">#9802194</td>
+                <td class="py-4 px-4">Coordinated room raiding &amp; threats</td>
+                <td class="py-4 px-4 text-amber-700 font-semibold tabular-nums">16 of 20 open</td>
+                <td class="py-4 pl-4 text-right font-extrabold text-amber-700 tabular-nums">100 Coins (₹10.00)</td>
+              </tr>
+              <tr class="bounty-row" data-cat="telegram">
+                <td class="py-4 pr-4 font-semibold text-slate-900">Telegram</td>
+                <td class="py-4 px-4 text-slate-500">@fake_giveaway_in</td>
+                <td class="py-4 px-4">Deceptive UPI doubling channel</td>
+                <td class="py-4 px-4 text-blue-600 font-semibold tabular-nums">28 of 50 open</td>
+                <td class="py-4 pl-4 text-right font-bold text-emerald-600 tabular-nums">45 Coins (₹4.50)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Download CTA -->
+      <div class="bg-slate-50 border border-slate-200/80 rounded-3xl p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="space-y-1 text-center sm:text-left">
+          <h3 class="text-lg font-extrabold text-slate-900">Claim live bounties inside the Android app</h3>
+          <p class="text-xs sm:text-sm text-slate-600">Get HunterHub APK v1.0 (18.4 MB) to reserve slots and submit proof screenshots.</p>
+        </div>
+        <a href="https://files.catbox.moe/8p42bk.apk" download="hunterhub-v1.0.apk" class="bg-slate-900 hover:bg-blue-600 text-white font-semibold text-xs sm:text-sm py-3.5 px-6 rounded-full transition-colors shrink-0">
+          <i class="fa-brands fa-android mr-1.5"></i> Download APK v1.0
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Editorial Footer -->
+  <footer class="border-t border-slate-200 bg-white py-14 px-5 sm:px-8 text-sm text-slate-500">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-slate-100">
+      <div class="md:col-span-2 space-y-3">
+        <div class="flex items-center gap-2.5">
+          <img src="/assets/hunterhub_app_squircle.png" alt="HunterHub" class="w-8 h-8 rounded-lg border border-slate-200">
+          <span class="font-extrabold text-slate-900 text-base">Hunter<span class="text-blue-600">Hub</span></span>
+        </div>
+        <p class="text-xs text-slate-500 max-w-sm leading-relaxed">
+          India's community moderation platform rewarding authentic social safety reporting with direct, zero-fee UPI payouts.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <div class="text-xs font-bold text-slate-900 uppercase tracking-wider">Explore</div>
+        <ul class="space-y-2.5 text-xs">
+          <li><a href="/index.html" class="hover:text-slate-900 transition-colors">Home</a></li>
+          <li><a href="/dashboard.html" class="hover:text-slate-900 transition-colors">Impact &amp; Stats</a></li>
+          <li><a href="/bounties.html" class="text-slate-900 font-semibold">Rewards Directory</a></li>
+          <li><a href="/leaderboard.html" class="hover:text-slate-900 transition-colors">Top Hunters</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <div class="text-xs font-bold text-slate-900 uppercase tracking-wider">Support</div>
+        <ul class="space-y-2.5 text-xs">
+          <li><a href="/rules.html" class="hover:text-slate-900 transition-colors">Guidelines &amp; Terms</a></li>
+          <li><a href="/support.html" class="hover:text-slate-900 transition-colors">Help Center</a></li>
+          <li><a href="mailto:xenontechhq@gmail.com" class="hover:text-blue-600 transition-colors font-medium">xenontechhq@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <span>© 2026 HunterHub. All rights reserved.</span>
+      <span>10 Coins = ₹1.00 Direct UPI</span>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobileNavDrawer');
+      const icon = document.getElementById('mobileMenuIcon');
+      const btn = document.getElementById('mobileMenuBtn');
+      if (drawer) {
+        const isOpen = !drawer.classList.toggle('hidden');
+        if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (icon) {
+          icon.classList.toggle('fa-bars');
+          icon.classList.toggle('fa-xmark');
+        }
+      }
+    }
+
+    function filterDirectory(platform) {
+      document.querySelectorAll('.dir-btn').forEach(b => {
+        b.className = "dir-btn px-4 py-2 rounded-full bg-slate-100 text-slate-600 hover:text-slate-900 transition-colors";
+      });
+      const active = document.getElementById(`dir-${platform}`);
+      if (active) active.className = "dir-btn px-4 py-2 rounded-full bg-slate-900 text-white transition-colors";
+
+      document.querySelectorAll('.bounty-row').forEach(r => {
+        r.style.display = (platform === 'all' || r.getAttribute('data-cat') === platform) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+node_modules/
+backend/node_modules/
+.env
+backend/.env
+backend/uploads/
+backend/prisma/*.db
+*.db
+*.sqlite
+*.sqlite-journal
+client/*.apk
+client/downloads/*.apk
+android/
+dist/
+build/
+*.log

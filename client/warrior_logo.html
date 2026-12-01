@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #06080F;
+    width: 1024px;
+    height: 1024px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  .canvas-wrapper {
+    width: 1024px;
+    height: 1024px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 45%, #0F1A36 0%, #080D1A 60%, #03050A 100%);
+  }
+</style>
+</head>
+<body>
+<div class="canvas-wrapper">
+  
+  <!-- Main 1024x1024 SVG Logo Container -->
+  <svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Background Ambient Glow -->
+      <radialGradient id="ambientGlow" cx="50%" cy="42%" r="45%">
+        <stop offset="0%" stop-color="#00A2FF" stop-opacity="0.35"/>
+        <stop offset="50%" stop-color="#0044FF" stop-opacity="0.12"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      </radialGradient>
+
+      <!-- App Icon Squircle Gradient -->
+      <linearGradient id="squircleBg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#141E38"/>
+        <stop offset="40%" stop-color="#0A1022"/>
+        <stop offset="100%" stop-color="#050814"/>
+      </linearGradient>
+
+      <!-- Squircle Border Gradient -->
+      <linearGradient id="squircleBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#00C8FF" stop-opacity="0.8"/>
+        <stop offset="50%" stop-color="#3B82F6" stop-opacity="0.4"/>
+        <stop offset="100%" stop-color="#1E293B" stop-opacity="0.2"/>
+      </linearGradient>
+
+      <!-- Intense Neon Cyan Glow Filter -->
+      <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="16" result="blur1"/>
+        <feGaussianBlur stdDeviation="32" result="blur2"/>
+        <feMerge>
+          <feMergeNode in="blur2"/>
+          <feMergeNode in="blur1"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <!-- Visor Core Blinding Glow -->
+      <filter id="visorGlow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="8" result="blur1"/>
+        <feGaussianBlur stdDeviation="20" result="blur2"/>
+        <feGaussianBlur stdDeviation="40" result="blur3"/>
+        <feMerge>
+          <feMergeNode in="blur3"/>
+          <feMergeNode in="blur2"/>
+          <feMergeNode in="blur1"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <!-- Helmet Steel Metallic Shading -->
+      <linearGradient id="helmetSteel" x1="20%" y1="0%" x2="80%" y2="100%">
+        <stop offset="0%" stop-color="#2D4675"/>
+        <stop offset="35%" stop-color="#162544"/>
+        <stop offset="70%" stop-color="#0D182E"/>
+        <stop offset="100%" stop-color="#070C1A"/>
+      </linearGradient>
+
+      <linearGradient id="helmetFacetLight" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#4B72B8"/>
+        <stop offset="100%" stop-color="#1A2D52"/>
+      </linearGradient>
+
+      <linearGradient id="helmetFacetDark" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#16233E"/>
+        <stop offset="100%" stop-color="#080F1E"/>
+      </linearGradient>
+
+      <!-- Wing Energy Gradients -->
+      <linearGradient id="wingEnergy" x1="0%" y1="100%" x2="50%" y2="0%">
+        <stop offset="0%" stop-color="#0066FF"/>
+        <stop offset="40%" stop-color="#00D4FF"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+
+      <linearGradient id="wingEnergyRight" x1="100%" y1="100%" x2="50%" y2="0%">
+        <stop offset="0%" stop-color="#0066FF"/>
+        <stop offset="40%" stop-color="#00D4FF"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+
+      <!-- Text Gold / Cyan Gradient -->
+      <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="50%" stop-color="#7DD3FC"/>
+        <stop offset="100%" stop-color="#00E5FF"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Background Ambient Aura -->
+    <rect width="1024" height="1024" fill="url(#ambientGlow)"/>
+
+    <!-- Outer Squircle App Container -->
+    <rect x="112" y="112" width="800" height="800" rx="200" fill="url(#squircleBg)" stroke="url(#squircleBorder)" stroke-width="6"/>
+
+    <!-- Subtle Target Crosshair Rings in Background -->
+    <circle cx="512" cy="460" r="320" stroke="#00C4FF" stroke-opacity="0.08" stroke-width="3" stroke-dasharray="16 8"/>
+    <circle cx="512" cy="460" r="240" stroke="#00C4FF" stroke-opacity="0.15" stroke-width="2"/>
+    <circle cx="512" cy="460" r="160" stroke="#00C4FF" stroke-opacity="0.1" stroke-width="2"/>
+    
+    <!-- Crosshair Reticle Lines -->
+    <line x1="192" y1="460" x2="260" y2="460" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="4"/>
+    <line x1="764" y1="460" x2="832" y2="460" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="4"/>
+    <line x1="512" y1="140" x2="512" y2="208" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="4"/>
+
+    <!-- ==================== WARRIOR WINGS (GLOWING BLUE ENERGY) ==================== -->
+    <!-- Left Wing (Energy Glow) -->
+    <g filter="url(#neonGlow)">
+      <!-- Outer Wing Blade -->
+      <path d="M 390 420 C 340 360 280 260 270 200 C 290 260 320 330 350 370 C 310 330 260 280 230 240 C 250 300 290 390 340 440 C 310 420 280 390 260 370 C 280 420 320 480 370 510 Z" fill="url(#wingEnergy)"/>
+      
+      <!-- Right Wing (Energy Glow) -->
+      <path d="M 634 420 C 684 360 744 260 754 200 C 734 260 704 330 674 370 C 714 330 764 280 794 240 C 774 300 734 390 684 440 C 714 420 744 390 764 370 C 744 420 704 480 654 510 Z" fill="url(#wingEnergyRight)"/>
+    </g>
+
+    <!-- Left Wing Inner Core Light -->
+    <path d="M 380 410 C 340 350 300 280 285 225 C 300 275 330 340 360 375 C 330 345 285 300 260 265 C 275 315 310 395 350 435 Z" fill="#FFFFFF" opacity="0.8"/>
+
+    <!-- Right Wing Inner Core Light -->
+    <path d="M 644 410 C 684 350 724 280 739 225 C 724 275 694 340 664 375 C 694 345 739 300 764 265 C 749 315 714 395 674 435 Z" fill="#FFFFFF" opacity="0.8"/>
+
+
+    <!-- ==================== HELMET BASE & METALLIC FACETS ==================== -->
+    <!-- Helmet Main Shadow Silhouette -->
+    <path d="M 512 210 Q 640 250 630 420 Q 620 540 512 670 Q 404 540 394 420 Q 384 250 512 210 Z" fill="#060A14" filter="drop-shadow(0 20px 40px rgba(0,0,0,0.8))"/>
+
+    <!-- Central Top Comb / Fin -->
+    <path d="M 512 180 L 536 290 L 512 370 L 488 290 Z" fill="url(#helmetFacetLight)" stroke="#00D4FF" stroke-width="2"/>
+    <path d="M 512 180 L 512 370 L 488 290 Z" fill="url(#helmetFacetDark)"/>
+
+    <!-- Left Brow & Dome Plate -->
+    <path d="M 512 210 Q 420 250 400 370 L 460 360 L 512 290 Z" fill="url(#helmetFacetLight)" stroke="#00D4FF" stroke-opacity="0.6" stroke-width="2"/>
+    
+    <!-- Right Brow & Dome Plate -->
+    <path d="M 512 210 Q 604 250 624 370 L 564 360 L 512 290 Z" fill="url(#helmetFacetDark)" stroke="#00D4FF" stroke-opacity="0.6" stroke-width="2"/>
+
+    <!-- Left Temple Cheek Guard -->
+    <path d="M 400 370 L 430 470 L 470 450 L 460 360 Z" fill="url(#helmetSteel)" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="2"/>
+
+    <!-- Right Temple Cheek Guard -->
+    <path d="M 624 370 L 594 470 L 554 450 L 564 360 Z" fill="url(#helmetFacetDark)" stroke="#00D4FF" stroke-opacity="0.4" stroke-width="2"/>
+
+    <!-- Left Jaw & Chin Armor Plate -->
+    <path d="M 430 470 L 512 660 L 512 550 L 460 480 Z" fill="url(#helmetFacetLight)" stroke="#00D4FF" stroke-opacity="0.8" stroke-width="2"/>
+
+    <!-- Right Jaw & Chin Armor Plate -->
+    <path d="M 594 470 L 512 660 L 512 550 L 564 480 Z" fill="url(#helmetFacetDark)" stroke="#00D4FF" stroke-opacity="0.8" stroke-width="2"/>
+
+    <!-- Central Chin Crest Diamond -->
+    <polygon points="512,520 536,580 512,650 488,580" fill="url(#helmetSteel)" stroke="#00E5FF" stroke-width="2"/>
+
+    <!-- ==================== GLOWING VISOR (THE SOUL OF THE LOGO) ==================== -->
+    <!-- Visor Slit Background Well (Deep Black) -->
+    <path d="M 512 475 L 590 420 L 560 465 L 512 505 L 464 465 L 434 420 Z" fill="#000000"/>
+
+    <!-- Glowing V-Shaped Neon Cyan Energy Visor -->
+    <g filter="url(#visorGlow)">
+      <!-- Visor Core Beam -->
+      <path d="M 512 485 L 585 435 L 565 460 L 512 498 L 459 460 L 439 435 Z" fill="#00F0FF"/>
+      <!-- Inner Blinding White Hot Center -->
+      <path d="M 512 487 L 575 440 L 562 455 L 512 494 L 462 455 L 449 440 Z" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Side Cyber Accent Lights (Cheek Glow Vents) -->
+    <line x1="425" y1="485" x2="445" y2="525" stroke="#00F0FF" stroke-width="4" filter="url(#visorGlow)"/>
+    <line x1="599" y1="485" x2="579" y2="525" stroke="#00F0FF" stroke-width="4" filter="url(#visorGlow)"/>
+
+    <!-- ==================== TYPOGRAPHY: HUNTERHUB ==================== -->
+    <text x="512" y="785" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-weight="900" font-size="64" letter-spacing="8" fill="url(#textGrad)" filter="drop-shadow(0 6px 18px rgba(0, 196, 255, 0.4))">
+      HUNTERHUB
+    </text>
+
+    <!-- Subtitle: Social Bounty & Hunter Platform -->
+    <text x="512" y="825" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="20" letter-spacing="6" fill="#64748B">
+      APEX BOUNTY PLATFORM
+    </text>
+
+  </svg>
+</div>
+</body>
+</html>

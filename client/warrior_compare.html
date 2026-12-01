@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HunterHub Warrior Logo Options Comparison</title>
+<style>
+  body {
+    background: #090D16;
+    color: #F8FAFC;
+    font-family: system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 30px;
+  }
+  h1 { text-align: center; color: #38BDF8; margin-bottom: 8px; }
+  p.sub { text-align: center; color: #94A3B8; margin-bottom: 30px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .card {
+    background: #111827;
+    border: 1px solid #1F2937;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  }
+  .card img, .card iframe {
+    width: 240px;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 40px;
+    border: 2px solid #0284C7;
+    box-shadow: 0 0 25px rgba(2, 132, 199, 0.4);
+    margin: 0 auto 16px;
+    display: block;
+  }
+  .card h3 { margin: 8px 0 4px; color: #E0F2FE; }
+  .card p { font-size: 13px; color: #94A3B8; margin: 0; }
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .badge-ref { background: rgba(239, 68, 68, 0.2); color: #FCA5A5; }
+  .badge-rec { background: rgba(14, 165, 233, 0.2); color: #38BDF8; }
+</style>
+</head>
+<body>
+  <h1>HunterHub Warrior Logo Options</h1>
+  <p class="sub">Side-by-side comparison of the warrior / cyber helmet icon styles</p>
+
+  <div class="grid">
+    <div class="card">
+      <span class="badge badge-ref">User Photo Reference</span>
+      <img src="/assets/warrior_ref_phone.jpg" alt="User Phone Reference">
+      <h3>Original Crop (Reference)</h3>
+      <p>Low-res photo from phone app screen</p>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-rec">Ultra-HD Render 1</span>
+      <img src="/assets/warrior_icon_opt1.jpg" alt="Option 1">
+      <h3>Cyber Winged Helmet (Opt 1)</h3>
+      <p>1024x1024 High-res metallic neon cyber warrior</p>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-rec">Ultra-HD Render 2</span>
+      <img src="/assets/warrior_icon_opt2.jpg" alt="Option 2">
+      <h3>Stealth Dark Spartan (Opt 2)</h3>
+      <p>1024x1024 Deep indigo & neon cyan slit</p>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-rec">Vector SVG Master</span>
+      <iframe src="/warrior_logo.html" style="width:240px; height:240px; border:none; border-radius:40px; box-shadow: 0 0 25px rgba(2, 132, 199, 0.4);"></iframe>
+      <h3>Vector Scalable Crest</h3>
+      <p>SVG master with custom typography</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,202 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id                    String            @id @default(uuid())
+  uid                   String            @unique // 6-digit Hunter UID (e.g. "104829")
+  displayName           String
+  avatarUrl             String?
+  bio                   String?           // Max 1-2 short lines
+  email                 String?           @unique
+  phone                 String?           @unique
+  passwordHash          String?
+  role                  String            @default("HUNTER") // "HUNTER", "MODERATOR", "ADMIN", "OWNER"
+  isVip                 Boolean           @default(false)
+  trustScore            Int               @default(100) // Percentage 0-100
+  ipAddress             String?
+  deviceId              String?           // Hardware device fingerprint
+  withdrawableCoins     Int               @default(0)   // Task earned cash (Eligible for UPI Cashout)
+  nonWithdrawableCoins  Int               @default(0)   // Bought / Referral credits (Spends first)
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @updatedAt
+
+  // Relationships
+  requestedTargets      Target[]          @relation("RequesterTargets")
+  submittedProofs       ProofSubmission[] @relation("HunterProofs")
+  lockedProofs          ProofSubmission[] @relation("StaffLockedProofs")
+  reviewedProofs        ProofSubmission[] @relation("StaffReviewedProofs")
+  clanMemberships       ClanMember[]
+  sentMessages          DirectMessage[]   @relation("SentDMs")
+  receivedMessages      DirectMessage[]   @relation("ReceivedDMs")
+  withdrawals           WithdrawalRequest[]
+  auditLogs             StaffAuditLog[]   @relation("StaffAuditEntries")
+  coinTransactions      CoinTransaction[] @relation("UserCoinTransactions")
+  referralsMade         Referral[]        @relation("ReferrerLinks")
+  referralReceived      Referral?         @relation("ReferredUserLink")
+}
+
+model Target {
+  id                  String            @id @default(uuid())
+  platform            String            @default("WEPLAY") // "WEPLAY", "INSTAGRAM", "TELEGRAM"
+  targetUid           String            // WePlay UID or Social Handle (e.g. "8920141")
+  targetName          String?           // Profile Name
+  targetProfilePic    String?           // Target's Profile Screenshot / Thumbnail
+  category            String            // Exact Category (e.g. "Verbal Abuse", "Scam Seller")
+  customNote          String?           // Requester instructions / room code
+  packType            String            // "15", "30", "50", "100", "CUSTOM"
+  totalQuota          Int               // Total required reports (e.g. 50)
+  completedCount      Int               @default(0)
+  coinCost            Int               // Deducted from requester
+  bountyPerReport     Int               @default(10) // 10 Coins = ₹1.00
+  status              String            @default("PENDING") // "PENDING", "ACTIVE", "COMPLETED", "REJECTED"
+  requesterId         String
+  requester           User              @relation("RequesterTargets", fields: [requesterId], references: [id])
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+
+  proofs              ProofSubmission[]
+}
+
+model ProofSubmission {
+  id                  String            @id @default(uuid())
+  targetId            String
+  target              Target            @relation(fields: [targetId], references: [id])
+  hunterId            String
+  hunter              User              @relation("HunterProofs", fields: [hunterId], references: [id])
+  screenshotUrl       String            // Uploaded proof image
+  imageHash           String?           // pHash for deduplication
+  status              String            @default("PENDING") // "PENDING", "APPROVED", "REJECTED"
+  
+  // 120s Concurrency Lock (Prevents 2 admins reviewing simultaneously)
+  lockedByStaffId     String?
+  lockedByStaff       User?             @relation("StaffLockedProofs", fields: [lockedByStaffId], references: [id])
+  lockExpiresAt       DateTime?
+
+  // Review Details
+  reviewedByStaffId   String?
+  reviewedByStaff     User?             @relation("StaffReviewedProofs", fields: [reviewedByStaffId], references: [id])
+  rejectionReason     String?           // Mandatory if rejected
+  reviewedAt          DateTime?
+
+  createdAt           DateTime          @default(now())
+}
+
+model Clan {
+  id                  String            @id @default(uuid())
+  clanUid             String            @unique // 5-digit Clan UID (e.g. "40912")
+  name                String
+  avatarUrl           String?
+  bulletin            String?           // Pinned announcement
+  level               Int               @default(1)
+  exp                 Int               @default(0)
+  createdAt           DateTime          @default(now())
+
+  members             ClanMember[]
+  messages            ClanMessage[]
+}
+
+model ClanMember {
+  id                  String            @id @default(uuid())
+  clanId              String
+  clan                Clan              @relation(fields: [clanId], references: [id])
+  userId              String
+  user                User              @relation(fields: [userId], references: [id])
+  role                String            @default("MEMBER") // "LEADER", "CO_LEADER", "MEMBER"
+  contributedHunts    Int               @default(0)
+  joinedAt            DateTime          @default(now())
+
+  @@unique([clanId, userId])
+}
+
+model ClanMessage {
+  id                  String            @id @default(uuid())
+  clanId              String
+  clan                Clan              @relation(fields: [clanId], references: [id])
+  senderId            String
+  senderName          String
+  senderAvatar        String?
+  message             String
+  createdAt           DateTime          @default(now())
+}
+
+model DirectMessage {
+  id                  String            @id @default(uuid())
+  senderId            String
+  sender              User              @relation("SentDMs", fields: [senderId], references: [id])
+  receiverId          String
+  receiver            User              @relation("ReceivedDMs", fields: [receiverId], references: [id])
+  message             String
+  isRead              Boolean           @default(false)
+  createdAt           DateTime          @default(now())
+}
+
+model Friendship {
+  id                  String            @id @default(uuid())
+  userAId             String
+  userBId             String
+  isMutual            Boolean           @default(false)
+  createdAt           DateTime          @default(now())
+
+  @@unique([userAId, userBId])
+}
+
+model WithdrawalRequest {
+  id                  String            @id @default(uuid())
+  userId              String
+  user                User              @relation(fields: [userId], references: [id])
+  coins               Int               // Min 500 Coins
+  inrAmount           Float             // e.g. ₹50.00
+  upiId               String            // PhonePe/GPay/Paytm UPI ID
+  status              String            @default("PENDING") // "PENDING", "PAID", "REJECTED"
+  utrNumber           String?           // Bank reference on completion
+  processedByStaffId  String?
+  processedAt         DateTime?
+  createdAt           DateTime          @default(now())
+}
+
+model StaffAuditLog {
+  id                  String            @id @default(uuid())
+  staffId             String
+  staff               User              @relation("StaffAuditEntries", fields: [staffId], references: [id])
+  action              String            // "REJECT_PROOF", "APPROVE_PROOF", "APPROVE_TARGET", "BAN_USER"
+  targetId            String?
+  hunterId            String?
+  submissionId        String?
+  reason              String?
+  overruledByOwner    Boolean           @default(false)
+  createdAt           DateTime          @default(now())
+}
+
+
+model CoinTransaction {
+  id              String   @id @default(uuid())
+  userId          String
+  user            User     @relation("UserCoinTransactions", fields: [userId], references: [id])
+  type            String   // "CREDIT" or "DEBIT"
+  category        String   // "BOUNTY_EARNED", "TARGET_DEPLOY", "UPI_CASHOUT", "WELCOME_BONUS", "OWNER_ADJUST", "REFERRAL_BONUS"
+  amount          Int      // Coin amount
+  coinType        String   // "withdrawable" or "nonWithdrawable"
+  title           String   // Human readable headline
+  description     String?  // Memo / context details
+  balanceAfter    Int?     // Running balance
+  createdAt       DateTime @default(now())
+}
+
+model Referral {
+  id                String    @id @default(uuid())
+  referrerId        String
+  referrer          User      @relation("ReferrerLinks", fields: [referrerId], references: [id])
+  referredUserId    String    @unique
+  referredUser      User      @relation("ReferredUserLink", fields: [referredUserId], references: [id])
+  instantRewarded   Boolean   @default(true)  // 10 Non-Withdrawable awarded at signup
+  firstHuntRewarded Boolean   @default(false) // 5 Non-Withdrawable awarded on 1st verified report
+  thirdHuntRewarded Boolean   @default(false) // 10 Withdrawable awarded on 3rd verified report
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}

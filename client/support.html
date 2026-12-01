@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help Center &amp; Contact Us — HunterHub</title>
+  <link rel="canonical" href="https://hunterhubapp.web.app/support.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+
+  <meta name="description" content="Official HunterHub Help Center. Search answers about UPI payouts, proof reviews, and Android APK installation or email our team.">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- Clean Website Header -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-3 sm:gap-6">
+      <a href="/index.html" class="flex items-center gap-3 group shrink-0 whitespace-nowrap">
+        <img src="/assets/hunterhub_app_squircle.png" alt="HunterHub Logo" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-slate-200 shadow-sm group-hover:scale-105 transition-transform">
+        <span class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Hunter<span class="text-blue-600">Hub</span></span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-medium text-slate-600 whitespace-nowrap shrink-0">
+        <a href="/index.html" class="hover:text-slate-900 transition-colors">Home</a>
+        <a href="/dashboard.html" class="hover:text-slate-900 transition-colors">Impact &amp; Stats</a>
+        <a href="/bounties.html" class="hover:text-slate-900 transition-colors">Rewards</a>
+        <a href="/leaderboard.html" class="hover:text-slate-900 transition-colors">Top Hunters</a>
+        <a href="/rules.html" class="hover:text-slate-900 transition-colors">Guidelines</a>
+        <a href="/support.html" class="text-slate-900 font-semibold">Help</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="https://files.catbox.moe/8p42bk.apk" download="hunterhub-v1.0.apk" class="inline-flex items-center gap-1.5 sm:gap-2 bg-slate-900 hover:bg-blue-600 text-white font-semibold text-xs sm:text-sm py-2 px-3 sm:py-2.5 sm:px-5 rounded-full transition-colors whitespace-nowrap shrink-0">
+          <i class="fa-brands fa-android text-sm"></i>
+          <span class="hidden sm:inline">Download App</span>
+          <span class="sm:hidden">Get APK</span>
+        </a>
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobileNavDrawer" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 shrink-0">
+          <i class="fa-solid fa-bars text-lg" id="mobileMenuIcon"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNavDrawer" class="hidden lg:hidden bg-white border-b border-slate-100 px-5 py-4 space-y-1 text-sm font-medium">
+      <a href="/index.html" class="block py-2.5 px-3 rounded-xl text-slate-600 hover:bg-slate-50">Home</a>
+      <a href="/dashboard.html" class="block py-2.5 px-3 rounded-xl text-slate-600 hover:bg-slate-50">Impact &amp; Stats</a>
+      <a href="/bounties.html" class="block py-2.5 px-3 rounded-xl text-slate-600 hover:bg-slate-50">Rewards</a>
+      <a href="/leaderboard.html" class="block py-2.5 px-3 rounded-xl text-slate-600 hover:bg-slate-50">Top Hunters</a>
+      <a href="/rules.html" class="block py-2.5 px-3 rounded-xl text-slate-600 hover:bg-slate-50">Guidelines</a>
+      <a href="/support.html" class="block py-2.5 px-3 rounded-xl bg-slate-100 text-slate-900 font-semibold">Help</a>
+    </div>
+  </header>
+
+  <!-- Centered Apple/Stripe Help Center Hero -->
+  <section class="pt-16 pb-14 bg-slate-50/60 border-b border-slate-200/70">
+    <div class="max-w-2xl mx-auto px-5 sm:px-8 text-center space-y-6">
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">How can we help?</h1>
+      <p class="text-slate-600 text-base">Find answers about UPI withdrawals, claim reviews, and app installation.</p>
+
+      <div class="relative max-w-lg mx-auto">
+        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+        <input type="text" id="faqSearch" onkeyup="filterFaqs()" placeholder="Search help articles (e.g. UPI, APK, proof, 120s)..." class="w-full bg-white border border-slate-200 rounded-full pl-11 pr-5 py-3.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:outline-none focus:border-blue-600">
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean Editorial Hairline FAQs -->
+  <section class="py-16 bg-white border-b border-slate-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 space-y-6">
+      <h2 class="text-xl font-extrabold text-slate-900">Common Questions</h2>
+
+      <div class="divide-y divide-slate-200 border-y border-slate-200" id="faqList">
+        <details class="faq-item group py-5 [&_summary::-webkit-details-marker]:hidden" open>
+          <summary class="flex items-center justify-between cursor-pointer font-bold text-sm sm:text-base text-slate-900 hover:text-blue-600 transition-colors">
+            <span>Is HunterHub free to join and use?</span>
+            <i class="fa-solid fa-chevron-down text-slate-400 text-xs group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            Yes, 100% free. There are no signup costs, subscriptions, or commission fees. When you create your account in the Android APK, you also start with +20 starter coins free.
+          </p>
+        </details>
+
+        <details class="faq-item group py-5 [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between cursor-pointer font-bold text-sm sm:text-base text-slate-900 hover:text-blue-600 transition-colors">
+            <span>How does UPI cashout work, and what is the minimum?</span>
+            <i class="fa-solid fa-chevron-down text-slate-400 text-xs group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            Every 10 Coins equals ₹1.00. First withdrawal minimum is only 150 Coins (₹15.00), and subsequent withdrawals start at 250 Coins (₹25.00). Payouts arrive via PhonePe, Google Pay, Paytm, or BHIM with 0% fees.
+          </p>
+        </details>
+
+        <details class="faq-item group py-5 [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between cursor-pointer font-bold text-sm sm:text-base text-slate-900 hover:text-blue-600 transition-colors">
+            <span>How does the 120-second claim window protect my task?</span>
+            <i class="fa-solid fa-chevron-down text-slate-400 text-xs group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            Tapping Claim reserves a spot exclusively for you for 120 seconds so nobody else can complete it before you upload your report screenshot.
+          </p>
+        </details>
+
+        <details class="faq-item group py-5 [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between cursor-pointer font-bold text-sm sm:text-base text-slate-900 hover:text-blue-600 transition-colors">
+            <span>Is the HunterHub Android APK safe?</span>
+            <i class="fa-solid fa-chevron-down text-slate-400 text-xs group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            Yes. Our Android APK (18.4 MB) is Play Protect clean, lightweight, contains zero adware, and works cleanly on Android 8.0 through Android 15.
+          </p>
+        </details>
+
+        <details class="faq-item group py-5 [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between cursor-pointer font-bold text-sm sm:text-base text-slate-900 hover:text-blue-600 transition-colors">
+            <span>What if my screenshot proof was wrongly rejected?</span>
+            <i class="fa-solid fa-chevron-down text-slate-400 text-xs group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            Use the Contact Us form below with your Hunter UID and Target ID within 24 hours. A senior human moderator manually reviews appeals within 2 hours.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean Split Editorial Contact Section (Not a Ticket Portal Dashboard) -->
+  <section class="py-16 bg-slate-50/70">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+        <div class="lg:col-span-5 space-y-5">
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Direct Support</span>
+          <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Still need help? Write to us.</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Our team responds to payout queries, proof appeals, and account questions 7 days a week—usually within 15 minutes.
+          </p>
+
+          <div class="pt-2 space-y-3">
+            <div class="text-xs font-semibold text-slate-500 uppercase">Official Email</div>
+            <div class="flex items-center gap-3">
+              <a href="mailto:xenontechhq@gmail.com" class="text-base font-bold text-blue-600 hover:underline">xenontechhq@gmail.com</a>
+              <button onclick="copySupportMail()" id="copyEmailBtn" class="text-xs font-semibold text-slate-600 bg-white border border-slate-200 px-3 py-1 rounded-full hover:bg-slate-100 transition-colors">
+                Copy
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white border border-slate-200/80 rounded-3xl p-7 sm:p-9 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="ticketCategory" class="block text-xs font-semibold text-slate-700 mb-1.5">Subject</label>
+              <select id="ticketCategory" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-blue-600">
+                <option value="Proof Appeal">Proof Rejection Appeal</option>
+                <option value="UPI Cashout">UPI Payout Inquiry</option>
+                <option value="Account Help">Account or Login Help</option>
+                <option value="General Inquiry">General Question</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="ticketUid" class="block text-xs font-semibold text-slate-700 mb-1.5">Hunter UID (Optional)</label>
+              <input type="text" id="ticketUid" placeholder="e.g. 80104829" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600">
+            </div>
+          </div>
+
+          <div>
+            <label for="ticketMessage" class="block text-xs font-semibold text-slate-700 mb-1.5">Message</label>
+            <textarea id="ticketMessage" rows="3" placeholder="Tell us how we can help..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600"></textarea>
+          </div>
+
+          <button onclick="dispatchTicket()" class="bg-slate-900 hover:bg-blue-600 text-white font-semibold text-sm py-3 px-7 rounded-full transition-colors">
+            Send Message
+          </button>
+
+          <div id="ticketReceipt" class="hidden text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3.5">
+            Reference <strong id="ticketRefCode">#HH-2026</strong> prepared. If your email app didn't open automatically, write directly to <strong>xenontechhq@gmail.com</strong>.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Footer -->
+  <footer class="border-t border-slate-200 bg-white py-14 px-5 sm:px-8 text-sm text-slate-500">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-slate-100">
+      <div class="md:col-span-2 space-y-3">
+        <div class="flex items-center gap-2.5">
+          <img src="/assets/hunterhub_app_squircle.png" alt="HunterHub" class="w-8 h-8 rounded-lg border border-slate-200">
+          <span class="font-extrabold text-slate-900 text-base">Hunter<span class="text-blue-600">Hub</span></span>
+        </div>
+        <p class="text-xs text-slate-500 max-w-sm leading-relaxed">
+          India's community moderation platform rewarding authentic social safety reporting with direct, zero-fee UPI payouts.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <div class="text-xs font-bold text-slate-900 uppercase tracking-wider">Explore</div>
+        <ul class="space-y-2.5 text-xs">
+          <li><a href="/index.html" class="hover:text-slate-900 transition-colors">Home</a></li>
+          <li><a href="/dashboard.html" class="hover:text-slate-900 transition-colors">Impact &amp; Stats</a></li>
+          <li><a href="/bounties.html" class="hover:text-slate-900 transition-colors">Rewards Directory</a></li>
+          <li><a href="/leaderboard.html" class="hover:text-slate-900 transition-colors">Top Hunters</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <div class="text-xs font-bold text-slate-900 uppercase tracking-wider">Support</div>
+        <ul class="space-y-2.5 text-xs">
+          <li><a href="/rules.html" class="hover:text-slate-900 transition-colors">Guidelines &amp; Terms</a></li>
+          <li><a href="/support.html" class="text-slate-900 font-semibold">Help Center</a></li>
+          <li><a href="mailto:xenontechhq@gmail.com" class="hover:text-blue-600 transition-colors font-medium">xenontechhq@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <span>© 2026 HunterHub. All rights reserved.</span>
+      <span>10 Coins = ₹1.00 Direct UPI</span>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobileNavDrawer');
+      const icon = document.getElementById('mobileMenuIcon');
+      const btn = document.getElementById('mobileMenuBtn');
+      if (drawer) {
+        const isOpen = !drawer.classList.toggle('hidden');
+        if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (icon) {
+          icon.classList.toggle('fa-bars');
+          icon.classList.toggle('fa-xmark');
+        }
+      }
+    }
+
+    function copySupportMail() {
+      const btn = document.getElementById('copyEmailBtn');
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText("xenontechhq@gmail.com").then(() => {
+          btn.innerText = "Copied!";
+          setTimeout(() => btn.innerText = "Copy", 2000);
+        });
+      }
+    }
+
+    function dispatchTicket() {
+      const cat = document.getElementById('ticketCategory').value;
+      const uid = document.getElementById('ticketUid').value.trim() || 'Not provided';
+      const msg = document.getElementById('ticketMessage').value.trim() || 'Please assist with my inquiry.';
+      const refCode = '#HH-' + Math.floor(1000 + Math.random() * 9000);
+
+      document.getElementById('ticketRefCode').innerText = refCode;
+      document.getElementById('ticketReceipt').classList.remove('hidden');
+
+      const subject = encodeURIComponent(`[HunterHub Support ${refCode}] ${cat} (${uid})`);
+      const body = encodeURIComponent(`Hello HunterHub Team,\n\nReference: ${refCode}\nTopic: ${cat}\nUID: ${uid}\n\nMessage:\n${msg}`);
+      window.location.href = `mailto:xenontechhq@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    function filterFaqs() {
+      const q = document.getElementById('faqSearch').value.toLowerCase();
+      document.querySelectorAll('.faq-item').forEach(item => {
+        item.style.display = item.innerText.toLowerCase().includes(q) ? 'block' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

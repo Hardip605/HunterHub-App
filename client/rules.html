@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guidelines, Proof Standards &amp; Payout Terms — HunterHub</title>
+  <link rel="canonical" href="https://hunterhubapp.web.app/rules.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+
+  <meta name="description" content="Official HunterHub screenshot proof standards, 2-minute claim guidelines, fairplay policy, and instant UPI withdrawal rules.">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- Clean Website Header -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-3 sm:gap-6">
+      <a href="/index.html" class="flex items-center gap-3 group shrink-0 whitespace-nowrap">
+        <img src="/assets/hunterhub_app_squircle.png" alt="HunterHub Logo" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-slate-200 shadow-sm group-hover:scale-105 transition-transform">
+        <span class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Hunter<span class="text-blue-600">Hub</span></span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-medium text-slate-600 whitespace-nowrap shrink-0">
+        <a href="/index.html" class="hover:text-slate-900 transition-colors">Home</a>
+        <a href="/dashboard.html" class="hover:text-slate-900 transition-colors">Impact &amp; Stats</a>
+        <a href="/bounties.html" class="hover:text-slate-900 transition-colors">Rewards</a>
+        <a href="/leaderboard.html" class="hover:text-slate-900 transition-colors">Top Hunters</a>
+        <a href="/rules.html" class="text-slate-900 font-semibold">Guidelines</a>
+        <a href="/support.html" class="hover:text-slate-900 transition-colors">Help</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="https://files.catbox.moe/8p42bk.apk" download="hunterhub-v1.0.apk" class="inline-flex items-center gap-1.5 sm:gap-2 bg-slate-900 hover:bg-blue-600 text-white font-semibold text-xs sm:text-sm py-2 px-3 sm:py-2.5 sm:px-5 rounded-full transition-colors whitespace-nowrap shrink-0">
+          <i class="fa-brands fa-android text-sm"></i>
+          <span class="hidden sm:inline">Download App</span>
+          <span class="sm:hidden">Get APK</span>
+        </a>
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobileNavDrawer" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 shrink-0">
+          <i class="fa-solid fa-bars text-lg" id="mobileMenuIcon"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNavDrawer" class="hidden lg:hidden bg-white border-b border-slate-100 px-5 py-4 space-y-1 text-sm font-medium">
+      <a href="/index.html" class="block py-2.5 px-3 rounded-xl text-slate-600 hover:bg-slate-50">Home</a>
+      <a href="/dashboard.html" class="block py-2.5 px-3 rounded-xl text-slate-600 hover:bg-slate-50">Impact &amp; Stats</a>
+      <a href="/bounties.html" class="block py-2.5 px-3 rounded-xl text-slate-600 hover:bg-slate-50">Rewards</a>
+      <a href="/leaderboard.html" class="block py-2.5 px-3 rounded-xl text-slate-600 hover:bg-slate-50">Top Hunters</a>
+      <a href="/rules.html" class="block py-2.5 px-3 rounded-xl bg-slate-100 text-slate-900 font-semibold">Guidelines</a>
+      <a href="/support.html" class="block py-2.5 px-3 rounded-xl text-slate-600 hover:bg-slate-50">Help</a>
+    </div>
+  </header>
+
+  <!-- Editorial Header -->
+  <section class="pt-16 pb-12 bg-white border-b border-slate-100">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 space-y-4">
+      <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Fairplay &amp; Proof Guide</span>
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+        Community Guidelines &amp; Terms
+      </h1>
+      <p class="text-slate-600 text-base sm:text-lg max-w-2xl leading-relaxed">
+        Clear rules help keep moderation accurate and ensure fast, guaranteed payouts for every honest contributor.
+      </p>
+    </div>
+  </section>
+
+  <!-- Two-Column Policy Documentation Website Layout -->
+  <section class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Left Editorial Anchor Navigation -->
+        <aside class="md:col-span-3 md:sticky md:top-28 space-y-2 text-xs font-semibold text-slate-500">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 pb-2">On this page</div>
+          <a href="#proof-standards" class="block py-1.5 text-slate-900 hover:text-blue-600">Screenshot Standards</a>
+          <a href="#claim-window" class="block py-1.5 hover:text-blue-600">2-Minute Claim Window</a>
+          <a href="#payout-terms" class="block py-1.5 hover:text-blue-600">UPI Withdrawals &amp; Tiers</a>
+          <a href="#account-standing" class="block py-1.5 hover:text-blue-600">Account Review Tiers</a>
+          <a href="#appeals" class="block py-1.5 hover:text-blue-600">Human Appeals</a>
+        </aside>
+
+        <!-- Right Flowing Editorial Content -->
+        <div class="md:col-span-9 space-y-16">
+
+          <!-- Section 1: Screenshot Proof Standards -->
+          <div id="proof-standards" class="space-y-6">
+            <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">1. Screenshot Proof Standards</h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Every uploaded screenshot is inspected so legitimate reports are rewarded quickly. To ensure instant approval in under 5 minutes, make sure every capture meets these four requirements:
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="bg-emerald-50/50 border border-emerald-200/80 p-6 rounded-2xl space-y-3">
+                <div class="text-xs font-bold text-emerald-700 uppercase tracking-wide"><i class="fa-solid fa-circle-check mr-1"></i> Approved Proof</div>
+                <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
+                  <li>• Full, uncropped original mobile screenshot</li>
+                  <li>• Target's UID or social handle clearly legible</li>
+                  <li>• App's "Report Submitted" / confirmation dialog visible</li>
+                  <li>• Captured fresh within your active 2-minute window</li>
+                </ul>
+              </div>
+
+              <div class="bg-rose-50/50 border border-rose-200/80 p-6 rounded-2xl space-y-3">
+                <div class="text-xs font-bold text-rose-700 uppercase tracking-wide"><i class="fa-solid fa-circle-xmark mr-1"></i> Declined Proof</div>
+                <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
+                  <li>• Cropped, heavily blurred, or low-resolution screenshots</li>
+                  <li>• Drawn arrows, stickers, or covering text overlays</li>
+                  <li>• Reusing an old screenshot from previous reports</li>
+                  <li>• Missing in-app confirmation message</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <hr class="border-slate-100">
+
+          <!-- Section 2: 2-Minute Claim Policy -->
+          <div id="claim-window" class="space-y-4">
+            <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">2. 120-Second Protected Claim Policy</h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              When you tap Claim on an open bounty inside the HunterHub app, that slot is reserved solely for your account for 120 seconds. No other user can take that slot during your countdown.
+            </p>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              If time runs out before you finish uploading, the slot automatically returns to the open pool without affecting your account rating. Simply pick another target when you are ready.
+            </p>
+          </div>
+
+          <hr class="border-slate-100">
+
+          <!-- Section 3: Payout Tiers -->
+          <div id="payout-terms" class="space-y-6">
+            <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">3. UPI Withdrawal Limits &amp; Conversion</h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Conversion is fixed at <strong>10 Coins = ₹1.00 INR</strong> across Google Pay, PhonePe, Paytm, and BHIM UPI with <strong>0% deduction</strong>.
+            </p>
+
+            <div class="border-t border-slate-200 overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="text-xs text-slate-500 uppercase border-b border-slate-200">
+                  <tr>
+                    <th class="py-3.5 pr-4 font-bold">Tier</th>
+                    <th class="py-3.5 px-4 font-bold">Minimum Coins</th>
+                    <th class="py-3.5 px-4 font-bold">Cash Value</th>
+                    <th class="py-3.5 px-4 font-bold">Fee</th>
+                    <th class="py-3.5 pl-4 font-bold text-right">Speed</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700">
+                  <tr>
+                    <td class="py-3.5 pr-4 font-semibold text-slate-900">1st Cashout (Starter)</td>
+                    <td class="py-3.5 px-4 tabular-nums">150 Coins</td>
+                    <td class="py-3.5 px-4 font-bold text-emerald-600 tabular-nums">₹15.00</td>
+                    <td class="py-3.5 px-4">0%</td>
+                    <td class="py-3.5 pl-4 text-right">&lt; 2 Mins</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3.5 pr-4 font-semibold text-slate-900">Standard Cashout</td>
+                    <td class="py-3.5 px-4 tabular-nums">250 Coins</td>
+                    <td class="py-3.5 px-4 font-bold text-emerald-600 tabular-nums">₹25.00</td>
+                    <td class="py-3.5 px-4">0%</td>
+                    <td class="py-3.5 pl-4 text-right">&lt; 60 Secs</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3.5 pr-4 font-semibold text-slate-900">Veteran VIP</td>
+                    <td class="py-3.5 px-4 tabular-nums">500+ Coins</td>
+                    <td class="py-3.5 px-4 font-bold text-emerald-600 tabular-nums">₹50.00+</td>
+                    <td class="py-3.5 px-4">0%</td>
+                    <td class="py-3.5 pl-4 text-right">Priority (&lt; 30s)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <hr class="border-slate-100">
+
+          <!-- Section 4: Account Standing -->
+          <div id="account-standing" class="space-y-6">
+            <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">4. Fairplay &amp; Account Review Tiers</h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              One physical Android device is allowed per user. Automated emulators, cloned apps, and falsified evidence are prohibited so rewards always reach authentic hunters.
+            </p>
+            <div class="divide-y divide-slate-200 border-y border-slate-200 text-xs sm:text-sm">
+              <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div class="font-bold text-slate-900">Accidental Issue</div>
+                <div class="sm:col-span-2 text-slate-600">Blurry or cropped photo → Soft rejection only so you can re-upload. Zero penalty.</div>
+              </div>
+              <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div class="font-bold text-amber-700">Repeated Claim Drops</div>
+                <div class="sm:col-span-2 text-slate-600">Dropping several claims in 1 hour → Temporary 60-minute cooldown.</div>
+              </div>
+              <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div class="font-bold text-rose-700">Edited Proof / Bots</div>
+                <div class="sm:col-span-2 text-slate-600">Photoshopped screenshots or emulators → Permanent suspension and balance forfeiture.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 5: Appeal -->
+          <div id="appeals" class="bg-slate-50 border border-slate-200/80 rounded-3xl p-7 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="space-y-1 text-center sm:text-left">
+              <h3 class="text-base font-extrabold text-slate-900">Believe a valid proof was rejected by mistake?</h3>
+              <p class="text-xs sm:text-sm text-slate-600">Submit an appeal within 24 hours and a human moderator reviews it within 2 hours.</p>
+            </div>
+            <a href="/support.html" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm py-3 px-6 rounded-full transition-colors shrink-0">
+              Contact Support →
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Footer -->
+  <footer class="border-t border-slate-200 bg-white py-14 px-5 sm:px-8 text-sm text-slate-500">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-slate-100">
+      <div class="md:col-span-2 space-y-3">
+        <div class="flex items-center gap-2.5">
+          <img src="/assets/hunterhub_app_squircle.png" alt="HunterHub" class="w-8 h-8 rounded-lg border border-slate-200">
+          <span class="font-extrabold text-slate-900 text-base">Hunter<span class="text-blue-600">Hub</span></span>
+        </div>
+        <p class="text-xs text-slate-500 max-w-sm leading-relaxed">
+          India's community moderation platform rewarding authentic social safety reporting with direct, zero-fee UPI payouts.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <div class="text-xs font-bold text-slate-900 uppercase tracking-wider">Explore</div>
+        <ul class="space-y-2.5 text-xs">
+          <li><a href="/index.html" class="hover:text-slate-900 transition-colors">Home</a></li>
+          <li><a href="/dashboard.html" class="hover:text-slate-900 transition-colors">Impact &amp; Stats</a></li>
+          <li><a href="/bounties.html" class="hover:text-slate-900 transition-colors">Rewards Directory</a></li>
+          <li><a href="/leaderboard.html" class="hover:text-slate-900 transition-colors">Top Hunters</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <div class="text-xs font-bold text-slate-900 uppercase tracking-wider">Support</div>
+        <ul class="space-y-2.5 text-xs">
+          <li><a href="/rules.html" class="text-slate-900 font-semibold">Guidelines &amp; Terms</a></li>
+          <li><a href="/support.html" class="hover:text-slate-900 transition-colors">Help Center</a></li>
+          <li><a href="mailto:xenontechhq@gmail.com" class="hover:text-blue-600 transition-colors font-medium">xenontechhq@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <span>© 2026 HunterHub. All rights reserved.</span>
+      <span>10 Coins = ₹1.00 Direct UPI</span>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobileNavDrawer');
+      const icon = document.getElementById('mobileMenuIcon');
+      const btn = document.getElementById('mobileMenuBtn');
+      if (drawer) {
+        const isOpen = !drawer.classList.toggle('hidden');
+        if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (icon) {
+          icon.classList.toggle('fa-bars');
+          icon.classList.toggle('fa-xmark');
+        }
+      }
+    }
+  </script>
+</body>
+</html>

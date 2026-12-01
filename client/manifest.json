@@ -1,0 +1,27 @@
+{
+  "name": "HunterHub",
+  "short_name": "HunterHub",
+  "description": "India's #1 Social Bounty & Target Enforcement Mobile Application",
+  "start_url": "/app",
+  "display": "standalone",
+  "background_color": "#F6F8FC",
+  "theme_color": "#00C4FF",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/hunterhub_app_squircle.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
+}

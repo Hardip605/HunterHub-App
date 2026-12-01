@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top Hunters Hall of Fame — HunterHub</title>
+  <link rel="canonical" href="https://hunterhubapp.web.app/leaderboard.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+
+  <meta name="description" content="Explore top verified community moderators across India on HunterHub ranked by accuracy and UPI rewards.">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- Clean Website Header -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-3 sm:gap-6">
+      <a href="/index.html" class="flex items-center gap-3 group shrink-0 whitespace-nowrap">
+        <img src="/assets/hunterhub_app_squircle.png" alt="HunterHub Logo" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-slate-200 shadow-sm group-hover:scale-105 transition-transform">
+        <span class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Hunter<span class="text-blue-600">Hub</span></span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-medium text-slate-600 whitespace-nowrap shrink-0">
+        <a href="/index.html" class="hover:text-slate-900 transition-colors">Home</a>
+        <a href="/dashboard.html" class="hover:text-slate-900 transition-colors">Impact &amp; Stats</a>
+        <a href="/bounties.html" class="hover:text-slate-900 transition-colors">Rewards</a>
+        <a href="/leaderboard.html" class="text-slate-900 font-semibold">Top Hunters</a>
+        <a href="/rules.html" class="hover:text-slate-900 transition-colors">Guidelines</a>
+        <a href="/support.html" class="hover:text-slate-900 transition-colors">Help</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="https://files.catbox.moe/8p42bk.apk" download="hunterhub-v1.0.apk" class="inline-flex items-center gap-1.5 sm:gap-2 bg-slate-900 hover:bg-blue-600 text-white font-semibold text-xs sm:text-sm py-2 px-3 sm:py-2.5 sm:px-5 rounded-full transition-colors whitespace-nowrap shrink-0">
+          <i class="fa-brands fa-android text-sm"></i>
+          <span class="hidden sm:inline">Download App</span>
+          <span class="sm:hidden">Get APK</span>
+        </a>
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobileNavDrawer" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 shrink-0">
+          <i class="fa-solid fa-bars text-lg" id="mobileMenuIcon"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNavDrawer" class="hidden lg:hidden bg-white border-b border-slate-100 px-5 py-4 space-y-1 text-sm font-medium">
+      <a href="/index.html" class="block py-2.5 px-3 rounded-xl text-slate-600 hover:bg-slate-50">Home</a>
+      <a href="/dashboard.html" class="block py-2.5 px-3 rounded-xl text-slate-600 hover:bg-slate-50">Impact &amp; Stats</a>
+      <a href="/bounties.html" class="block py-2.5 px-3 rounded-xl text-slate-600 hover:bg-slate-50">Rewards</a>
+      <a href="/leaderboard.html" class="block py-2.5 px-3 rounded-xl bg-slate-100 text-slate-900 font-semibold">Top Hunters</a>
+      <a href="/rules.html" class="block py-2.5 px-3 rounded-xl text-slate-600 hover:bg-slate-50">Guidelines</a>
+      <a href="/support.html" class="block py-2.5 px-3 rounded-xl text-slate-600 hover:bg-slate-50">Help</a>
+    </div>
+  </header>
+
+  <!-- Editorial Header -->
+  <section class="pt-16 pb-12 bg-white border-b border-slate-100">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="space-y-4 max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Community Hall of Fame</span>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+          Top Hunters Across India
+        </h1>
+        <p class="text-slate-600 text-base leading-relaxed">
+          Recognizing our most active and accurate community moderators. Top 3 weekly contributors also split +250 bonus coins every Sunday night.
+        </p>
+      </div>
+
+      <div class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-full border border-slate-200 shrink-0 self-start md:self-auto">
+        <button onclick="switchTimeframe('weekly')" id="tf-weekly" class="tf-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-slate-900 shadow-sm transition-all">Weekly</button>
+        <button onclick="switchTimeframe('monthly')" id="tf-monthly" class="tf-btn px-4 py-2 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">Monthly</button>
+        <button onclick="switchTimeframe('alltime')" id="tf-alltime" class="tf-btn px-4 py-2 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">All-Time</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Open Top 3 Showcase -->
+  <section class="py-14 bg-slate-50/70 border-b border-slate-200/70">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
+
+        <!-- Rank 2 -->
+        <div class="bg-white border border-slate-200/80 p-7 rounded-3xl text-center space-y-3 order-2 md:order-1">
+          <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">#2 Runner-Up</div>
+          <div id="podium2-avatar" class="w-14 h-14 rounded-full bg-slate-100 mx-auto flex items-center justify-center font-extrabold text-base text-slate-700">SH</div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900" id="podium2-name">ShadowHunter99</h3>
+            <p class="text-xs text-slate-500 mt-0.5 tabular-nums" id="podium2-stats">52 verified reports • 98.1%</p>
+          </div>
+          <div class="text-xl font-extrabold text-emerald-600 pt-1 tabular-nums" id="podium2-coins">₹185.00</div>
+        </div>
+
+        <!-- Rank 1 -->
+        <div class="bg-white border-2 border-amber-400 p-8 rounded-3xl text-center space-y-3 order-1 md:order-2 shadow-lg shadow-amber-500/5">
+          <div class="text-xs font-bold text-amber-600 uppercase tracking-wider"><i class="fa-solid fa-crown mr-1"></i> #1 Champion</div>
+          <div id="podium1-avatar" class="w-16 h-16 rounded-full bg-amber-100 text-amber-800 mx-auto flex items-center justify-center font-extrabold text-xl">GH</div>
+          <div>
+            <h3 class="text-xl font-extrabold text-slate-900" id="podium1-name">GhostHunter</h3>
+            <p class="text-xs text-slate-500 mt-0.5 tabular-nums" id="podium1-stats">98 verified reports • 99.2%</p>
+          </div>
+          <div class="text-2xl font-extrabold text-emerald-600 pt-1 tabular-nums" id="podium1-coins">₹342.00</div>
+        </div>
+
+        <!-- Rank 3 -->
+        <div class="bg-white border border-slate-200/80 p-7 rounded-3xl text-center space-y-3 order-3">
+          <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">#3 Third Place</div>
+          <div id="podium3-avatar" class="w-14 h-14 rounded-full bg-orange-50 text-orange-700 mx-auto flex items-center justify-center font-extrabold text-base">VS</div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900" id="podium3-name">ViperStriker</h3>
+            <p class="text-xs text-slate-500 mt-0.5 tabular-nums" id="podium3-stats">36 verified reports • 96.8%</p>
+          </div>
+          <div class="text-xl font-extrabold text-emerald-600 pt-1 tabular-nums" id="podium3-coins">₹124.00</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimalist Editorial Standings Table -->
+  <section class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 space-y-6">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-extrabold text-slate-900" id="tablePeriodTitle">Weekly Standings</h2>
+        <span class="text-xs text-slate-400">Updated automatically</span>
+      </div>
+
+      <div class="border-t border-slate-200 overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="text-xs text-slate-500 uppercase tracking-wider border-b border-slate-200">
+            <tr>
+              <th class="py-4 pr-4 font-bold">Rank</th>
+              <th class="py-4 px-4 font-bold">Hunter</th>
+              <th class="py-4 px-4 font-bold">Tier</th>
+              <th class="py-4 px-4 font-bold">Reports</th>
+              <th class="py-4 px-4 font-bold">Accuracy</th>
+              <th class="py-4 pl-4 font-bold text-right">UPI Earned</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-700 text-xs sm:text-sm" id="rankingsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Footer -->
+  <footer class="border-t border-slate-200 bg-white py-14 px-5 sm:px-8 text-sm text-slate-500">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-slate-100">
+      <div class="md:col-span-2 space-y-3">
+        <div class="flex items-center gap-2.5">
+          <img src="/assets/hunterhub_app_squircle.png" alt="HunterHub" class="w-8 h-8 rounded-lg border border-slate-200">
+          <span class="font-extrabold text-slate-900 text-base">Hunter<span class="text-blue-600">Hub</span></span>
+        </div>
+        <p class="text-xs text-slate-500 max-w-sm leading-relaxed">
+          India's community moderation platform rewarding authentic social safety reporting with direct, zero-fee UPI payouts.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <div class="text-xs font-bold text-slate-900 uppercase tracking-wider">Explore</div>
+        <ul class="space-y-2.5 text-xs">
+          <li><a href="/index.html" class="hover:text-slate-900 transition-colors">Home</a></li>
+          <li><a href="/dashboard.html" class="hover:text-slate-900 transition-colors">Impact &amp; Stats</a></li>
+          <li><a href="/bounties.html" class="hover:text-slate-900 transition-colors">Rewards Directory</a></li>
+          <li><a href="/leaderboard.html" class="text-slate-900 font-semibold">Top Hunters</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <div class="text-xs font-bold text-slate-900 uppercase tracking-wider">Support</div>
+        <ul class="space-y-2.5 text-xs">
+          <li><a href="/rules.html" class="hover:text-slate-900 transition-colors">Guidelines &amp; Terms</a></li>
+          <li><a href="/support.html" class="hover:text-slate-900 transition-colors">Help Center</a></li>
+          <li><a href="mailto:xenontechhq@gmail.com" class="hover:text-blue-600 transition-colors font-medium">xenontechhq@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <span>© 2026 HunterHub. All rights reserved.</span>
+      <span>10 Coins = ₹1.00 Direct UPI</span>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobileNavDrawer');
+      const icon = document.getElementById('mobileMenuIcon');
+      const btn = document.getElementById('mobileMenuBtn');
+      if (drawer) {
+        const isOpen = !drawer.classList.toggle('hidden');
+        if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (icon) {
+          icon.classList.toggle('fa-bars');
+          icon.classList.toggle('fa-xmark');
+        }
+      }
+    }
+
+    const datasets = {
+      weekly: {
+        title: "Weekly Standings",
+        rows: [
+          { rank: 1, name: "GhostHunter", initials: "GH", uid: "80104829", tier: "Grandmaster", hunts: 98, acc: "99.2%", coins: 3420 },
+          { rank: 2, name: "ShadowHunter99", initials: "SH", uid: "87163966", tier: "Master", hunts: 52, acc: "98.1%", coins: 1850 },
+          { rank: 3, name: "ViperStriker", initials: "VS", uid: "85550753", tier: "Diamond", hunts: 36, acc: "96.8%", coins: 1240 },
+          { rank: 4, name: "ApexSeeker", initials: "AS", uid: "89104712", tier: "Platinum", hunts: 31, acc: "95.4%", coins: 1080 },
+          { rank: 5, name: "CyberNinja", initials: "CN", uid: "82164103", tier: "Platinum", hunts: 26, acc: "97.0%", coins: 920 },
+          { rank: 6, name: "PhantomWolf", initials: "PW", uid: "80465675", tier: "Gold", hunts: 22, acc: "94.8%", coins: 770 }
+        ]
+      },
+      monthly: {
+        title: "Monthly Standings",
+        rows: [
+          { rank: 1, name: "GhostHunter", initials: "GH", uid: "80104829", tier: "Grandmaster", hunts: 364, acc: "99.5%", coins: 12680 },
+          { rank: 2, name: "ApexSeeker", initials: "AS", uid: "89104712", tier: "Master", hunts: 245, acc: "97.8%", coins: 8940 },
+          { rank: 3, name: "ShadowHunter99", initials: "SH", uid: "87163966", tier: "Master", hunts: 210, acc: "98.0%", coins: 7310 },
+          { rank: 4, name: "CyberNinja", initials: "CN", uid: "82164103", tier: "Diamond", hunts: 184, acc: "97.2%", coins: 6420 },
+          { rank: 5, name: "ViperStriker", initials: "VS", uid: "85550753", tier: "Diamond", hunts: 156, acc: "96.5%", coins: 5490 },
+          { rank: 6, name: "PhantomWolf", initials: "PW", uid: "80465675", tier: "Platinum", hunts: 132, acc: "95.9%", coins: 4620 }
+        ]
+      },
+      alltime: {
+        title: "All-Time Standings",
+        rows: [
+          { rank: 1, name: "GhostHunter", initials: "GH", uid: "80104829", tier: "Grandmaster", hunts: 1420, acc: "99.7%", coins: 48900 },
+          { rank: 2, name: "CyberNinja", initials: "CN", uid: "82164103", tier: "Grandmaster", hunts: 1028, acc: "98.4%", coins: 36450 },
+          { rank: 3, name: "ShadowHunter99", initials: "SH", uid: "87163966", tier: "Master", hunts: 820, acc: "97.9%", coins: 28120 },
+          { rank: 4, name: "ApexSeeker", initials: "AS", uid: "89104712", tier: "Master", hunts: 690, acc: "97.1%", coins: 24150 },
+          { rank: 5, name: "ViperStriker", initials: "VS", uid: "85550753", tier: "Diamond", hunts: 540, acc: "96.4%", coins: 18900 },
+          { rank: 6, name: "PhantomWolf", initials: "PW", uid: "80465675", tier: "Diamond", hunts: 412, acc: "95.8%", coins: 14420 }
+        ]
+      }
+    };
+
+    function switchTimeframe(tf) {
+      document.querySelectorAll('.tf-btn').forEach(b => {
+        b.className = "tf-btn px-4 py-2 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all";
+      });
+      const active = document.getElementById(`tf-${tf}`);
+      if (active) active.className = "tf-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-slate-900 shadow-sm transition-all";
+
+      const data = datasets[tf];
+      if (!data) return;
+      document.getElementById('tablePeriodTitle').innerText = data.title;
+
+      const [p1, p2, p3] = data.rows;
+      document.getElementById('podium1-avatar').innerText = p1.initials;
+      document.getElementById('podium1-name').innerText = p1.name;
+      document.getElementById('podium1-stats').innerText = `${p1.hunts.toLocaleString('en-IN')} verified reports • ${p1.acc}`;
+      document.getElementById('podium1-coins').innerText = `₹${(p1.coins / 10).toLocaleString('en-IN', { minimumFractionDigits: 2 })}`;
+
+      document.getElementById('podium2-avatar').innerText = p2.initials;
+      document.getElementById('podium2-name').innerText = p2.name;
+      document.getElementById('podium2-stats').innerText = `${p2.hunts.toLocaleString('en-IN')} verified reports • ${p2.acc}`;
+      document.getElementById('podium2-coins').innerText = `₹${(p2.coins / 10).toLocaleString('en-IN', { minimumFractionDigits: 2 })}`;
+
+      document.getElementById('podium3-avatar').innerText = p3.initials;
+      document.getElementById('podium3-name').innerText = p3.name;
+      document.getElementById('podium3-stats').innerText = `${p3.hunts.toLocaleString('en-IN')} verified reports • ${p3.acc}`;
+      document.getElementById('podium3-coins').innerText = `₹${(p3.coins / 10).toLocaleString('en-IN', { minimumFractionDigits: 2 })}`;
+
+      const tbody = document.getElementById('rankingsTableBody');
+      tbody.innerHTML = data.rows.map(row => {
+        const inr = (row.coins / 10).toLocaleString('en-IN', { minimumFractionDigits: 2 });
+        return `
+          <tr>
+            <td class="py-4 pr-4 font-bold text-slate-900 tabular-nums">#${row.rank}</td>
+            <td class="py-4 px-4">
+              <div class="font-bold text-slate-900">${row.name}</div>
+              <div class="text-xs text-slate-400">UID ${row.uid}</div>
+            </td>
+            <td class="py-4 px-4 text-slate-600 font-medium">${row.tier}</td>
+            <td class="py-4 px-4 font-semibold tabular-nums">${row.hunts.toLocaleString('en-IN')}</td>
+            <td class="py-4 px-4 text-emerald-600 font-semibold tabular-nums">${row.acc}</td>
+            <td class="py-4 pl-4 text-right font-extrabold text-slate-900 tabular-nums">₹${inr}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener("DOMContentLoaded", () => switchTimeframe('weekly'));
+  </script>
+</body>
+</html>
